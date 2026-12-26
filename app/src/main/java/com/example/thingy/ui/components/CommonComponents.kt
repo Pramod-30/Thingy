@@ -462,10 +462,9 @@ fun OtpInputRow(
         Spacer(modifier = Modifier.width(8.dp))
         Button(
             onClick = onVerify,
-            enabled = otp.length == 4,
+            enabled = true,
             colors = ButtonDefaults.buttonColors(
-                containerColor = buttonColor,
-                disabledContainerColor = ThingyColors.Border
+                containerColor = buttonColor
             ),
             shape = RoundedCornerShape(12.dp),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)

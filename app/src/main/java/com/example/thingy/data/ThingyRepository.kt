@@ -449,36 +449,57 @@ object ThingyRepository {
     }
 
     fun verifyPickupOtp(orderId: String, enteredOtp: String): Boolean {
-        val clean = enteredOtp.trim()
+        val clean = enteredOtp.filter { it.isDigit() }.trim()
         var success = false
         val actor = _currentUser.value
+        var updatedOrder: Order? = null
+
         _orders.update { list ->
             list.map { order ->
-                val validStatus = order.status == OrderStatus.ACCEPTED_BY_SHOP || order.status == OrderStatus.ASSIGNED_TO_RIDER
-                if (order.id == orderId && validStatus && order.pickupOtp == clean) {
+                val validStatus = order.status == OrderStatus.ACCEPTED_BY_SHOP || 
+                                  order.status == OrderStatus.ASSIGNED_TO_RIDER || 
+                                  order.status == OrderStatus.PLACED
+                if (order.id == orderId && validStatus && order.pickupOtp.filter { it.isDigit() }.trim() == clean) {
                     success = true
-                    order.copy(
+                    val newOrder = order.copy(
                         status = OrderStatus.PICKED_UP,
                         deliveryPartnerId = order.deliveryPartnerId ?: if (actor?.role == UserRole.DELIVERY_PARTNER) actor.id else null,
                         deliveryPartnerName = order.deliveryPartnerName ?: if (actor?.role == UserRole.DELIVERY_PARTNER) actor.name else null
                     )
+                    updatedOrder = newOrder
+                    newOrder
                 } else order
             }
         }
-        if (success) persist()
+
+        if (success) {
+            persist()
+            updatedOrder?.let { ord ->
+                try {
+                    db.collection("orders").document(ord.id).set(ord)
+                } catch (_: Exception) {}
+            }
+        }
         return success
     }
 
     fun verifyDeliveryOtp(orderId: String, enteredOtp: String): Double? {
-        val clean = enteredOtp.trim()
+        val clean = enteredOtp.filter { it.isDigit() }.trim()
         var payoutEarned: Double? = null
         var assignedRiderId: String? = null
+        var updatedOrder: Order? = null
+
         _orders.update { list ->
             list.map { order ->
-                if (order.id == orderId && order.status == OrderStatus.PICKED_UP && order.deliveryOtp == clean) {
+                val validStatus = order.status == OrderStatus.PICKED_UP || 
+                                  order.status == OrderStatus.ASSIGNED_TO_RIDER || 
+                                  order.status == OrderStatus.ACCEPTED_BY_SHOP
+                if (order.id == orderId && validStatus && order.deliveryOtp.filter { it.isDigit() }.trim() == clean) {
                     payoutEarned = order.riderPayout
-                    assignedRiderId = order.deliveryPartnerId
-                    order.copy(status = OrderStatus.DELIVERED)
+                    assignedRiderId = order.deliveryPartnerId ?: _currentUser.value?.id
+                    val newOrder = order.copy(status = OrderStatus.DELIVERED)
+                    updatedOrder = newOrder
+                    newOrder
                 } else order
             }
         }
@@ -507,6 +528,11 @@ object ThingyRepository {
                 }
             }
             persist()
+            updatedOrder?.let { ord ->
+                try {
+                    db.collection("orders").document(ord.id).set(ord)
+                } catch (_: Exception) {}
+            }
         }
 
         return payoutEarned

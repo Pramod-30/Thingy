@@ -821,41 +821,6 @@ fun CartAndCheckoutScreen(
                             fontWeight = FontWeight.Bold,
                             color = ThingyColors.TextPrimary
                         )
-                        Spacer(modifier = Modifier.height(10.dp))
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            PlatformFeeMode.entries.forEach { mode ->
-                                val selected = mode == feeConfig.mode
-                                Box(
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .clip(RoundedCornerShape(10.dp))
-                                        .background(
-                                            if (selected) ThingyColors.Primary.copy(alpha = 0.25f)
-                                            else ThingyColors.SurfaceDeep
-                                        )
-                                        .border(
-                                            1.dp,
-                                            if (selected) ThingyColors.Cyan else ThingyColors.Border,
-                                            RoundedCornerShape(10.dp)
-                                        )
-                                        .clickable { viewModel.setPlatformFeeMode(mode) }
-                                        .padding(vertical = 6.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text(
-                                        text = mode.label,
-                                        fontSize = 11.sp,
-                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (selected) ThingyColors.Cyan else ThingyColors.TextMuted
-                                    )
-                                }
-                            }
-                        }
-
                         Spacer(modifier = Modifier.height(12.dp))
 
                         Row(
@@ -865,15 +830,12 @@ fun CartAndCheckoutScreen(
                             Text("Items Subtotal", color = ThingyColors.TextSecondary, fontSize = 13.sp)
                             Text(formatRupees(itemsSubtotal), color = ThingyColors.TextPrimary, fontSize = 13.sp)
                         }
-                        Spacer(modifier = Modifier.height(6.dp))
+                        Spacer(modifier = Modifier.height(8.dp))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text("Platform & Delivery Fee (${feeConfig.mode.label})", color = ThingyColors.TextSecondary, fontSize = 13.sp)
-                                Text("40% (${formatRupees(riderShare)}) goes to Delivery Partner's monthly account", color = ThingyColors.EmeraldLight, fontSize = 10.sp)
-                            }
+                            Text("Delivery & Platform Fee", color = ThingyColors.TextSecondary, fontSize = 13.sp)
                             Text(formatRupees(platformFee), color = ThingyColors.TextPrimary, fontSize = 13.sp)
                         }
 
