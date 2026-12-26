@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Speed lines on the left -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,49 L31,49"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FF00E5FF"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,57 L32,57"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FF6C5CE7"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M25,65 L31,65"
+        android:strokeWidth="2.4"
+        android:strokeColor="#FF00C896"
+        android:strokeLineCap="round" />
+
+    <!-- Bag handle arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M45,42 C45,33 63,33 63,42"
+        android:strokeWidth="4.2"
+        android:strokeColor="#FF00E5FF"
+        android:strokeLineCap="round" />
+
+    <!-- Main delivery bag body -->
+    <path android:pathData="M37,42 L71,42 C74.3,42 77,44.7 77,48 L75,71 C74.7,74.8 71.5,77.5 67.7,77.5 L40.3,77.5 C36.5,77.5 33.3,74.8 33,71 L31,48 C31,44.7 33.7,42 37,42 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="76"
+                android:endY="77"
+                android:startX="32"
+                android:startY="42"
+                android:type="linear">
+                <item
+                    android:color="#FF7B61FF"
+                    android:offset="0" />
+                <item
+                    android:color="#FF4F46E5"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF00B8D9"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle top fold highlight -->
+    <path
+        android:fillColor="#30FFFFFF"
+        android:pathData="M37,42 L71,42 C74.3,42 77,44.7 77,48 L77,49 L31,49 L31,48 C31,44.7 33.7,42 37,42 Z" />
+
+    <!-- Lightning bolt (fast delivery emblem) -->
+    <path android:pathData="M56.5,47 L45.5,61 L53.5,61 L51.5,72.5 L62.5,58 L54.5,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="62"
+                android:endY="72"
+                android:startX="46"
+                android:startY="47"
+                android:type="linear">
+                <item
+                    android:color="#FFFFE066"
+                    android:offset="0" />
+                <item
+                    android:color="#FF00E5FF"
+                    android:offset="0.6" />
+                <item
+                    android:color="#FF00E6A8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Small pin/OTP dot accents on handle bases -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45,45.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M63,45.5 m-1.8,0 a1.8,1.8 0 1,0 3.6,0 a1.8,1.8 0 1,0 -3.6,0" />
+</vector>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F0D24"/>
+      <stop offset="100%" stop-color="#1A1736"/>
+    </linearGradient>
+    <linearGradient id="nodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#282452"/>
+      <stop offset="100%" stop-color="#1E1A3C"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#142D2E"/>
+      <stop offset="100%" stop-color="#0A1E1F"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#00C896"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FFC14D"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#56CCF2"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="620" fill="url(#bgGrad)" rx="16"/>
+
+  <!-- Title -->
+  <text x="500" y="45" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Thingy: Clean 3-Tier Multi-Device Architecture</text>
+  <text x="500" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#8F8CAE" text-anchor="middle">Non-Overlapping Bi-Directional Cloud Firestore Real-Time Sync</text>
+
+  <!-- LEFT COLUMN: CLIENT DEVICES -->
+
+  <!-- Device A Box (Shopkeeper) -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="100" width="260" height="150" rx="14" fill="url(#nodeGrad)" stroke="#7B61FF" stroke-width="2"/>
+    <rect x="50" y="100" width="260" height="36" rx="14" fill="#282452"/>
+    <text x="180" y="124" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#00FFFF" text-anchor="middle">🏪 Device A (Shopkeeper)</text>
+    <text x="70" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#FFFFFF">• Manage Inventory &amp; Stock</text>
+    <text x="70" y="180" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#C5C2E0">• Accept Orders &amp; Gen Pickup OTP</text>
+    <text x="70" y="202" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8F8CAE">StateFlow &amp; Repository</text>
+  </g>
+
+  <!-- Device C Box (Delivery Partner) -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="275" width="260" height="150" rx="14" fill="url(#nodeGrad)" stroke="#FFC14D" stroke-width="2"/>
+    <rect x="50" y="275" width="260" height="36" rx="14" fill="#282452"/>
+    <text x="180" y="299" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#FFC14D" text-anchor="middle">🛵 Device C (Delivery Partner)</text>
+    <text x="70" y="333" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#FFFFFF">• Go Online / Accept Queue</text>
+    <text x="70" y="355" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#C5C2E0">• Verify Pickup &amp; Delivery OTPs</text>
+    <text x="70" y="377" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8F8CAE">Dual-OTP Security Protocol</text>
+  </g>
+
+  <!-- Device B Box (Customer) -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="450" width="260" height="150" rx="14" fill="url(#nodeGrad)" stroke="#7B61FF" stroke-width="2"/>
+    <rect x="50" y="450" width="260" height="36" rx="14" fill="#282452"/>
+    <text x="180" y="474" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="bold" fill="#00FFFF" text-anchor="middle">🛒 Device B (Customer)</text>
+    <text x="70" y="508" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#FFFFFF">• Browse Live Catalog &amp; Cart</text>
+    <text x="70" y="530" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#C5C2E0">• Place Orders &amp; Track Status</text>
+    <text x="70" y="552" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#8F8CAE">StateFlow Reactivity</text>
+  </g>
+
+
+  <!-- RIGHT COLUMN: CLOUD FIRESTORE HUB -->
+  <g filter="url(#shadow)">
+    <rect x="620" y="120" width="330" height="460" rx="20" fill="url(#cloudGrad)" stroke="#56CCF2" stroke-width="2"/>
+    <rect x="620" y="120" width="330" height="52" rx="20" fill="#142D2E"/>
+    <text x="785" y="153" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#56CCF2" text-anchor="middle">☁️ Cloud Firestore Central Hub</text>
+
+    <text x="645" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF">Real-Time Collections:</text>
+    <text x="645" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#00C896">📁 /shops &amp; /products (Inventory)</text>
+    <text x="645" y="245" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#00C896">📁 /orders &amp; Dual-OTP Status</text>
+    <text x="645" y="270" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#00C896">📁 /users (Customers, Shops, Riders)</text>
+    <text x="645" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#00C896">📁 /feeConfig &amp; Payout Engine</text>
+
+    <rect x="645" y="325" width="280" height="225" rx="12" fill="#0A1E1F" stroke="#1C4E50"/>
+    <text x="785" y="355" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="bold" fill="#56CCF2" text-anchor="middle">⚡ addSnapshotListener Engine</text>
+    <text x="785" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#8F8CAE" text-anchor="middle">Bi-Directional Real-Time Streaming</text>
+    <text x="785" y="415" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#00C896" text-anchor="middle">✓ Shopkeeper: Live Inventory Sync</text>
+    <text x="785" y="445" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#FFC14D" text-anchor="middle">✓ Rider: Instant Order Dispatch</text>
+    <text x="785" y="475" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#56CCF2" text-anchor="middle">✓ Customer: Live Status &amp; OTP</text>
+  </g>
+
+
+  <!-- CLEAN NON-OVERLAPPING CONNECTORS (LEFT TO RIGHT) -->
+
+  <!-- 1. Shopkeeper to Cloud -->
+  <path d="M 310 175 C 460 175, 470 200, 615 200" fill="none" stroke="#00C896" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="465" y="165" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#00C896" text-anchor="middle">Inventory &amp; Orders Sync</text>
+
+  <!-- 2. Delivery Partner to Cloud -->
+  <path d="M 310 350 C 460 350, 470 350, 615 350" fill="none" stroke="#FFC14D" stroke-width="3" marker-end="url(#arrowYellow)"/>
+  <text x="465" y="335" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#FFC14D" text-anchor="middle">Dispatch &amp; Dual-OTP Verify</text>
+
+  <!-- 3. Customer to Cloud -->
+  <path d="M 310 525 C 460 525, 470 500, 615 500" fill="none" stroke="#56CCF2" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <text x="465" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#56CCF2" text-anchor="middle">Cart, Orders &amp; Live Tracking</text>
+
+</svg>
